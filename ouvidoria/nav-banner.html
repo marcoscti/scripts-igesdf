@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ouvidoria - Botões Chanfrados Responsivos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="container">
+        <style>
+            /* Define o banner como um container para medir sua largura real (cqw) */
+            .banner-principal {
+                position: relative;
+                text-align: center;
+                container-type: inline-size;
+                overflow: hidden;
+            }
+
+            .banner-principal img {
+                width: 100%;
+                height: auto;
+                display: block;
+                position: relative;
+                z-index: -1;
+            }
+
+            /* Grade responsiva ancorada em porcentagem sobre o banner em TODAS as telas */
+            .banner-principal .icons {
+                position: absolute;
+                top: 15%;
+                right: 3%;
+                width: 44%;
+                /* Em tela de 360px, cada botão terá ~47px */
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.6cqw;
+            }
+
+            /* Estilo Base Chanfrado 3D com medidas proporcionais à largura do banner (cqw) */
+            .banner-principal .icons .link-item {
+                position: relative;
+                width: 100%;
+                aspect-ratio: 1 / 1;
+                /* Mantém o botão sempre perfeitamente quadrado */
+                padding: 0.8cqw 0.4cqw;
+                border-radius: 2.6cqw;
+
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 0.35cqw;
+
+                color: #fff;
+                text-decoration: none;
+                font-size: 1.38cqw;
+                font-weight: 700;
+                letter-spacing: 0.01cqw;
+                text-shadow: 0 0.15cqw 0.3cqw rgba(0, 0, 0, 0.35);
+
+                /* Gradiente dinâmico */
+                background: linear-gradient(145deg, var(--cor-clara) 0%, var(--cor-base) 55%, var(--cor-escura) 100%);
+
+                /* Sombras e chanfro proporcionais ao tamanho do botão */
+                box-shadow:
+                    0 0 0 1px var(--cor-borda),
+                    0 0.8cqw 1.4cqw rgba(0, 0, 0, 0.32),
+                    inset 0.3cqw 0.35cqw 0.45cqw rgba(255, 255, 255, 0.65),
+                    inset 0.08cqw 0.15cqw 0.15cqw rgba(255, 255, 255, 0.8),
+                    inset -0.35cqw -0.55cqw 0.7cqw rgba(0, 0, 0, 0.35),
+                    inset -0.15cqw -0.2cqw 0.3cqw var(--cor-borda);
+
+                transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+            }
+
+            /* Ícone SVG proporcional */
+            .banner-principal .icons .link-item svg {
+                width: 52%;
+                height: 52%;
+                filter: drop-shadow(0 0.2cqw 0.3cqw rgba(0, 0, 0, 0.25));
+                z-index: 1;
+            }
+
+            .banner-principal .icons .link-item span {
+                z-index: 1;
+                line-height: 1.05;
+                white-space: nowrap;
+            }
+
+            /* Reflexo Glossy Superior proporcional */
+            .banner-principal .icons .link-item::before {
+                content: '';
+                position: absolute;
+                top: 0.4cqw;
+                left: 0.6cqw;
+                right: 0.6cqw;
+                height: 45%;
+                border-radius: 2.1cqw 2.1cqw 50% 50% / 2.1cqw 2.1cqw 1.1cqw 1.1cqw;
+                background: linear-gradient(165deg,
+                        rgba(255, 255, 255, 0.5) 0%,
+                        rgba(255, 255, 255, 0.15) 45%,
+                        rgba(255, 255, 255, 0) 65%);
+                pointer-events: none;
+            }
+
+            /* Reflexo suave no piso abaixo do botão */
+            .banner-principal .icons .link-item::after {
+                content: '';
+                position: absolute;
+                bottom: -0.9cqw;
+                left: 15%;
+                width: 70%;
+                height: 0.7cqw;
+                background: var(--cor-base);
+                border-radius: 50%;
+                filter: blur(0.55cqw);
+                opacity: 0.45;
+                pointer-events: none;
+                transition: opacity 0.18s ease, transform 0.18s ease;
+            }
+
+            /* Interações Hover e Clique */
+            .link-item:hover {
+                transform: translateY(-0.3cqw);
+                filter: brightness(1.08);
+                box-shadow:
+                    0 0 0 1px var(--cor-borda),
+                    0 1.1cqw 1.6cqw rgba(0, 0, 0, 0.38),
+                    inset 0.3cqw 0.35cqw 0.45cqw rgba(255, 255, 255, 0.75),
+                    inset 0.08cqw 0.15cqw 0.15cqw rgba(255, 255, 255, 0.9),
+                    inset -0.35cqw -0.55cqw 0.7cqw rgba(0, 0, 0, 0.35),
+                    inset -0.15cqw -0.2cqw 0.3cqw var(--cor-borda);
+            }
+
+            .link-item:active {
+                transform: translateY(0.15cqw) scale(0.98);
+            }
+
+            /* ===================================================
+           PALETA DE CORES INDIVIDUAIS PARA CADA BOTÃO
+           =================================================== */
+
+            /* 1. Elogio (Verde) */
+            .link-item:nth-child(1) {
+                --cor-clara: #2be02b;
+                --cor-base: #2be02b;
+                --cor-escura: #078207;
+                --cor-borda: #045904;
+            }
+
+            /* 2. Reclamação (Vermelho/Laranja Intenso) */
+            .link-item:nth-child(2) {
+                --cor-clara: #FFC52E;
+                --cor-base: #EDAA07;
+                --cor-escura: #bd8300;
+                --cor-borda: #8a5e00;
+            }
+
+            /* 3. Denúncia (Amarelo Ouro/Âmbar) */
+            .link-item:nth-child(3) {
+                --cor-clara: #FF652E;
+                --cor-base: #e64a19;
+                --cor-escura: #e64a19;
+                --cor-borda: #a8320e;
+            }
+
+            /* 4. Solicitação (Azul) */
+            .link-item:nth-child(4) {
+                --cor-clara: #24bef2;
+                --cor-base: #0094c6;
+                --cor-escura: #006b91;
+                --cor-borda: #004963;
+            }
+
+            /* 5. Sugestão (Amarelo Mais Escuro / Dourado Intenso) */
+            .link-item:nth-child(5) {
+                --cor-clara: #f5d800;
+                --cor-base: #d4b600;
+                --cor-escura: #9e8600;
+                --cor-borda: #6e5c00;
+                text-shadow: 0 0.15cqw 0.25cqw rgba(95, 75, 0, 0.75);
+            }
+
+            .link-item:nth-child(5) svg {
+                filter: drop-shadow(0 0.15cqw 0.25cqw rgba(95, 75, 0, 0.6));
+            }
+
+            /* 6. Informação (Ciano/Turquesa) */
+            .link-item:nth-child(6) {
+                --cor-clara: #2ce3f5;
+                --cor-base: #00b3c4;
+                --cor-escura: #00828f;
+                --cor-borda: #005861;
+            }
+
+            /* Ajuste fino para manter texto legível quando o botão tiver ~45px no mobile */
+            @media (max-width: 576px) {
+                .banner-principal .icons .link-item {
+                    font-size: 1.55cqw;
+                    letter-spacing: -0.02em;
+                }
+            }
+        </style>
+        <section class="banner-principal">
+            <img src="https://igesdf.org.br/wp-content/uploads/2026/12/banner_ouvidoria_v3.jpg" alt="banner">
+            <div class="icons">
+                <a class="link-item" href="/elogio/">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" fill="none">
+                        <g fill="#FFFFFF">
+                            <rect x="64" y="130" width="47" height="110" rx="13" />
+                            <path
+                                d="M120 142 L134 126 C149 109 165 89 165 68 C165 61 169 55 176 55 C190 55 201 67 201 83 C201 96 196 108 190 119 L235 119 C247 119 257 128 257 140 C257 147 253 153 248 157 C254 160 258 166 258 173 C258 182 252 189 244 192 C249 195 252 201 252 207 C252 216 246 223 238 225 C241 228 243 233 243 238 C243 249 234 258 222 258 L148 258 C136 258 126 251 120 242 L120 142 Z" />
+                        </g>
+                    </svg>
+                    <span>Elogio</span>
+                </a>
+
+                <a class="link-item" href="/reclamacao/">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" fill="none">
+                        <g fill="#FFFFFF">
+                            <rect x="67" y="86" width="45" height="106" rx="12" />
+                            <path
+                                d="M121 98 C126 90 135 84 146 84 L216 84 C228 84 236 93 236 103 C236 108 234 112 231 115 C239 117 245 124 245 133 C245 139 242 144 238 147 C246 150 251 157 251 166 C251 173 247 179 241 182 C246 186 250 192 250 199 C250 211 240 220 228 220 L183 220 C189 231 193 244 193 257 C193 272 182 284 169 284 C162 284 159 278 159 271 C159 250 148 231 134 214 L121 198 L121 98 Z" />
+                        </g>
+                    </svg>
+                    <span>Reclamação</span>
+                </a>
+
+                <a class="link-item" href="/denuncia-ouvidoria/">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" fill="none">
+                        <g fill="#FFFFFF">
+                            <path
+                                d="M92.5 144.8 L67.8 153.2 C52.2 158.5 43.8 175.4 49.1 191.0 C54.4 206.6 71.3 215.0 86.9 209.7 L111.6 201.3 L92.5 144.8 Z" />
+                            <path
+                                d="M84.2 215.5 L99.4 251.2 C102.2 257.8 109.8 260.9 116.4 258.1 L126.8 253.7 C133.4 250.9 136.5 243.3 133.7 236.7 L128.5 224.5 C132.2 222.8 133.8 218.4 132.1 214.7 C130.5 211.2 126.5 209.5 122.9 210.8 L120.2 204.4 L84.2 215.5 Z" />
+                            <path
+                                d="M98.5 142.8 C126.5 133.3 152.0 113.5 167.2 88.2 L187.5 148.0 L207.8 207.8 C179.0 198.2 146.8 195.8 117.6 199.3 L98.5 142.8 Z" />
+                            <rect x="180.5" y="76.5" width="16" height="146" rx="8"
+                                transform="rotate(-18.7 188.5 149.5)" />
+                            <path
+                                d="M206.5 129.5 C214.2 132.8 218.2 141.5 215.5 149.5 C212.8 157.5 204.5 162.0 196.3 160.2 L206.5 129.5 Z" />
+                            <rect x="206" y="88" width="44" height="16" rx="8" transform="rotate(-48 228 96)" />
+                            <rect x="222" y="131" width="44" height="16" rx="8" transform="rotate(-12 244 139)" />
+                            <rect x="221" y="172" width="44" height="16" rx="8" transform="rotate(20 243 180)" />
+                        </g>
+                    </svg>
+                    <span>Denúncia</span>
+                </a>
+
+                <a class="link-item" href="/solicitacao/">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" fill="none">
+                        <g fill="#FFFFFF">
+                            <path
+                                d="M93 113 C93 79.9 122.1 54 158 54 C193.9 54 223 79.9 223 113 L227 113 C234.7 113 241 119.3 241 127 L241 146 C241 153.7 234.7 160 227 160 L225.2 160 C219.8 172.8 206.5 181 190 181 L170.6 181 C168.4 184.6 164.5 187 160 187 C153.1 187 147.5 181.4 147.5 174.5 C147.5 167.6 153.1 162 160 162 C164.8 162 169.0 164.7 171.1 168.7 L190 168.7 C202.2 168.7 211.2 162.8 214.5 153.2 L214.5 113 C214.5 85.4 189.2 64.5 158 64.5 C126.8 64.5 101.5 85.4 101.5 113 L101.5 153.2 C101.5 157.0 98.4 160 94.7 160 L89 160 C81.3 160 75 153.7 75 146 L75 127 C75 119.3 81.3 113 89 113 L93 113 Z" />
+                            <path
+                                d="M158 75 C184.5 75 206 96.5 206 123 L206 141 C206 152.5 198.5 161 188 161 L175.5 161 C172.2 156.2 166.5 153 160 153 C149.5 153 141 161.5 141 172 C141 177.2 143.1 181.9 146.5 185.3 C125.5 180.2 110 161.4 110 139 L110 123 C110 96.5 131.5 75 158 75 Z" />
+                            <path
+                                d="M126 196 C135.2 204.2 146.2 208.5 158 208.5 C169.8 208.5 180.8 204.2 190 196 C221.5 203.8 245 231.8 245 265 C245 270.5 240.5 275 235 275 L81 275 C75.5 275 71 270.5 71 265 C71 231.8 94.5 203.8 126 196 Z" />
+                        </g>
+                    </svg>
+                    <span>Solicitação</span>
+                </a>
+
+                <a class="link-item" href="/sugestao/">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" fill="none">
+                        <g fill="#FFFFFF">
+                            <rect x="148" y="34" width="16" height="44" rx="8" />
+                            <rect x="82" y="58" width="16" height="44" rx="8" transform="rotate(-45 90 80)" />
+                            <rect x="214" y="58" width="16" height="44" rx="8" transform="rotate(45 222 80)" />
+                            <rect x="48" y="132" width="44" height="16" rx="8" />
+                            <rect x="220" y="132" width="44" height="16" rx="8" />
+                            <path fill-rule="evenodd"
+                                d="M156 86 C124.5 86 99 111.5 99 143 C99 162.8 109.1 180.2 124.5 190.4 C126.5 191.8 128 194.2 128 197 L128 206 C128 210.4 131.6 214 136 214 L176 214 C180.4 214 184 210.4 184 206 L184 197 C184 194.2 185.5 191.8 187.5 190.4 C202.9 180.2 213 162.8 213 143 C213 111.5 187.5 86 156 86 Z M164.5 101.5 C167.2 102.2 168.8 104.9 168.1 107.6 C167.4 110.3 164.7 111.9 162.0 111.2 C141.5 105.8 121 121.2 121 143 C121 145.4 121.3 147.8 121.8 150.1 C122.4 152.8 120.7 155.5 118.0 156.1 C115.3 156.7 112.6 155.0 112.0 152.3 C111.3 149.3 111 146.2 111 143 C111 114.6 137.2 94.3 164.5 101.5 Z" />
+                            <rect x="127" y="218" width="58" height="16" rx="8" />
+                            <rect x="130" y="238" width="52" height="16" rx="8" />
+                            <path d="M141 258 L171 258 C171 266.3 164.3 273 156 273 C147.7 273 141 266.3 141 258 Z" />
+                        </g>
+                    </svg>
+                    <span>Sugestão</span>
+                </a>
+
+                <a class="link-item" href="/informacoes/">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" fill="none">
+                        <path fill="#FFFFFF" fill-rule="evenodd"
+                            d="M160 66 C105.9 66 62 109.9 62 164 C62 218.1 105.9 262 160 262 C214.1 262 258 218.1 258 164 C258 109.9 214.1 66 160 66 Z M156.5 98 C165.6 98 173 105.4 173 114.5 C173 123.6 165.6 131 156.5 131 C147.4 131 140 123.6 140 114.5 C140 105.4 147.4 98 156.5 98 Z M143 145 L166 145 C170.4 145 174 148.6 174 153 L174 209 L179 209 C182.9 209 186 212.1 186 216 C186 219.9 182.9 223 179 223 L143 223 C139.1 223 136 219.9 136 216 C136 212.1 139.1 209 143 209 L148 209 L148 159 L143 159 C139.1 159 136 155.9 136 152 C136 148.1 139.1 145 143 145 Z" />
+                    </svg>
+                    <span>Informação</span>
+                </a>
+            </div>
+        </section>
+    </div>
+</body>
+
+</html>

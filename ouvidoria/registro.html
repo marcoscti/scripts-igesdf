@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <style>
+        section.alert.info {
+            background-color: #D8F4FC;
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border-radius: 40px;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .vertical-line {
+            width: 2px;
+            height: 80px;
+            background-color: #0094C6;
+        }
+
+        .alert-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0 0 5px 0;
+            color: #023F7F;
+        }
+
+        .alert-description {
+            font-size: 24px;
+            margin: 0;
+            color: #023F7F;
+        }
+
+        .cards-unidades {
+            display: flex;
+            gap: 10px;
+            margin: 0;
+            padding: 0;
+            justify-content: center;
+        }
+
+        .cards-unidades .card-unidade {
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            border: 1px solid #ccc;
+            position: relative;
+            box-sizing: border-box;
+            border-radius: 10px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .cards-unidades .card-unidade:hover {
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            border-color: #0094C6;
+        }
+
+        .card-unidade .card-unidade-title {
+            font-size: 26px;
+            font-weight: bold;
+            margin: 0;
+            color: #fff;
+            background-color: #0094B2;
+            padding: 5px 20px;
+            border-radius: 0 10px 10px 0;
+            line-height: 1.2;
+        }
+
+        .card-unidade .card-unidade-description {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .card-unidade .address {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .card-unidade .address p {
+            margin: 0;
+        }
+
+        .card-unidade-img {
+            border-radius: 10px 0 0 10px !important;
+        }
+
+        .card-unidade-description p {
+            flex: 1;
+        }
+
+
+        @media (max-width: 1024px) {
+            section.alert.info {
+                margin: 0 10px;
+                border-radius: 30px;
+            }
+
+            .alert-title {
+                font-size: 16px;
+            }
+
+            .alert-description {
+                font-size: 16px;
+            }
+
+            .cards-unidades {
+                flex-direction: column;
+                gap: 20px;
+                margin: 0 10px
+            }
+
+            .cards-unidades .card-unidade {
+                flex-direction: column;
+            }
+
+            .card-unidade .card-unidade-title,
+            .card-unidade-img {
+                border-radius: 0 !important;
+            }
+        }
+    </style>
+    <section class="alert info">
+        <div class="item-icon"><svg width="60" height="60" viewBox="0 0 15.875 15.875" version="1.1" id="svg1"
+                xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg">
+                <defs id="defs1" />
+                <g id="layer1">
+                    <path style="fill:#023F7F;stroke-width:0.50116"
+                        d="M 10.284958,12.479964 V 9.0849276 L 10.993564,9.7768637 11.702171,10.4688 12.76154,9.4204841 13.82091,8.3721684 v 3.2326456 c 0,1.777956 -0.07788,3.378165 -0.173065,3.556022 C 13.407811,15.609344 12.541655,15.875 11.319361,15.875 H 10.284958 Z M 6.9258026,14.830698 5.0694275,13.990621 5.0226176,8.6408887 c -0.02575,-2.9423525 0.01668,-5.3228204 0.0943,-5.2899274 1.80959,0.766924 1.7226281,0.692974 2.030522,1.7266879 0.1934251,0.6494 0.5671351,1.2960343 1.096676,1.8975959 L 9.0473836,7.88776 v 3.905221 c 0,2.147872 -0.05967,3.89905 -0.1325989,3.891507 -0.072931,-0.0075 -0.967967,-0.391749 -1.9889731,-0.85379 z M 0.57106561,10.880467 c 0.01199,-5.5759947 0.03644,-5.6865767 1.40440299,-6.3503627 0.534813,-0.259512 1.191174,-0.526704 1.4585799,-0.593759 L 3.9202426,3.8144272 v 5.295434 5.2954348 l -1.425688,0.558054 c -0.7841271,0.306929 -1.53993699,0.558054 -1.67957699,0.558054 -0.214461,0 -0.252341,-0.720746 -0.243912,-4.640937 z M 10.079371,7.2561143 C 8.3891695,5.5212573 7.8731246,4.5283813 8.0348695,3.3224783 c 0.30018,-2.238005 2.4365255,-3.76102895 4.5010565,-3.20885096 1.726594,0.461793 2.768035,1.80157596 2.769075,3.56233496 3.56e-4,0.603698 -0.122893,1.207007 -0.325059,1.5911789 -0.3108,0.5906041 -3.042922,3.5359525 -3.27997,3.5359525 -0.06239,0 -0.791664,-0.6961406 -1.620601,-1.5469794 z m 2.600391,-2.599729 c 0.905292,-0.905293 0.310903,-2.394804 -0.955648,-2.394804 -0.864934,0 -1.439156,0.571513 -1.439156,1.432367 0,1.2530509 1.500971,1.85627 2.394804,0.962437 z"
+                        id="path1" />
+                </g>
+            </svg></div>
+        <div class="vertical-line"></div>
+        <div class="text">
+            <p class="alert-title">O registro pode ser realizado em qualquer ouvidoria que tenha atentimento presencial
+            </p>
+            <p class="alert-description">No IgesDF temos 2 locais de atendimento:</p>
+        </div>
+    </section>
+    <section class="cards-unidades">
+        <a class="card-unidade" href="https://maps.app.goo.gl/GoMYxKGAG8mMmMgz9" target="_blank">
+            <img src="https://igesdf.org.br/wp-content/uploads/2026/11/OUVIDORIA-IGESDF-1.png"
+                alt="Imagem Hospital de Base" class="card-unidade-img">
+            <div>
+                <p class="card-unidade-title">Hospital de Base - HBDF</p>
+                <div class="address">
+                    <div class="card-unidade-description">
+                        <div class="item-icon">
+                            <svg width="35" height="35" viewBox="0 0 15.875 15.875" version="1.1" id="svg1"
+                                xml:space="preserve" xmlns="http://www.w3.org/2000/svg"
+                                xmlns:svg="http://www.w3.org/2000/svg">
+                                <defs id="defs1" />
+                                <g id="layer1">
+                                    <g id="g13" transform="matrix(0.89405487,0,0,0.89405487,0.93997788,0.47507622)">
+                                        <path id="path13" style="fill:#343434;fill-opacity:1;stroke-width:0.233155"
+                                            d="M 8.0134644,0.07596435 A 7.9375,7.9375 0 0 0 0.07596435,8.0134644 7.9375,7.9375 0 0 0 8.0134644,15.950964 7.9375,7.9375 0 0 0 15.950964,8.0134644 7.9375,7.9375 0 0 0 8.0134644,0.07596435 Z M 7.1401326,3.7832316 c 0.3717145,-0.00555 0.6742357,0.4322882 0.6779948,0.9813355 l 0.029456,4.3103312 3.0447746,0.032039 c 0.422605,0.00442 0.762733,0.3072723 0.762745,0.6790283 1.1e-5,0.3717564 -0.34014,0.6674294 -0.762745,0.6630094 L 7.332369,10.411768 C 7.2676417,10.411091 7.2047194,10.403401 7.1447835,10.389547 7.0102828,10.379837 6.8862609,10.311968 6.784082,10.202478 6.6815077,10.108351 6.6096333,9.9882211 6.5820272,9.8546956 6.5355081,9.7213955 6.5087136,9.5699758 6.5076131,9.4092448 L 6.4760905,4.7847209 C 6.4723313,4.2356736 6.7684182,3.7887842 7.1401326,3.7832316 Z" />
+                                        <rect style="fill:#343434;fill-opacity:1;stroke-width:0.4" id="rect8"
+                                            width="1.9365741" height="6.4552474" x="9.0448017" y="7.3591776"
+                                            ry="0.96828705" transform="rotate(34.347019)" />
+                                        <rect style="fill:#343434;fill-opacity:1;stroke-width:0.4" id="rect9"
+                                            width="1.9365741" height="6.4552474" x="-4.0889621" y="16.325924"
+                                            ry="0.96828705"
+                                            transform="matrix(-0.82563557,0.56420379,0.56420379,0.82563557,0,0)" />
+                                        <rect style="fill:#343434;fill-opacity:1;stroke-width:0.277474" id="rect10"
+                                            width="1.3433709" height="4.4779034" x="-9.3109045" y="9.3035994"
+                                            ry="0.67168546"
+                                            transform="matrix(-0.66270476,0.74888077,0.74888077,0.66270476,0,0)" />
+                                        <rect style="fill:#343434;fill-opacity:1;stroke-width:0.277474" id="rect11"
+                                            width="1.3433709" height="4.4779034" x="1.1766555" y="-2.3181374"
+                                            ry="0.67168546" transform="rotate(48.493519)" />
+                                    </g>
+                                </g>
+                            </svg>
+                        </div>
+                        <p><strong>Horário de atendimento:</strong><br> 09h às 12h e 14h às 17h, de segunda a sexta, em
+                            dias
+                            úteis.</p>
+                    </div>
+                    <div class="card-unidade-description">
+                        <div class="item-icon">
+                            <svg width="35" height="35" viewBox="0 0 15.875 15.875" version="1.1" id="svg1"
+                                xml:space="preserve" xmlns="http://www.w3.org/2000/svg"
+                                xmlns:svg="http://www.w3.org/2000/svg">
+                                <defs id="defs1" />
+                                <g id="layer1">
+                                    <path style="fill:#343434;stroke-width:0.50116"
+                                        d="M 10.284958,12.479964 V 9.0849276 L 10.993564,9.7768637 11.702171,10.4688 12.76154,9.4204841 13.82091,8.3721684 v 3.2326456 c 0,1.777956 -0.07788,3.378165 -0.173065,3.556022 C 13.407811,15.609344 12.541655,15.875 11.319361,15.875 H 10.284958 Z M 6.9258026,14.830698 5.0694275,13.990621 5.0226176,8.6408887 c -0.02575,-2.9423525 0.01668,-5.3228204 0.0943,-5.2899274 1.80959,0.766924 1.7226281,0.692974 2.030522,1.7266879 0.1934251,0.6494 0.5671351,1.2960343 1.096676,1.8975959 L 9.0473836,7.88776 v 3.905221 c 0,2.147872 -0.05967,3.89905 -0.1325989,3.891507 -0.072931,-0.0075 -0.967967,-0.391749 -1.9889731,-0.85379 z M 0.57106561,10.880467 c 0.01199,-5.5759947 0.03644,-5.6865767 1.40440299,-6.3503627 0.534813,-0.259512 1.191174,-0.526704 1.4585799,-0.593759 L 3.9202426,3.8144272 v 5.295434 5.2954348 l -1.425688,0.558054 c -0.7841271,0.306929 -1.53993699,0.558054 -1.67957699,0.558054 -0.214461,0 -0.252341,-0.720746 -0.243912,-4.640937 z M 10.079371,7.2561143 C 8.3891695,5.5212573 7.8731246,4.5283813 8.0348695,3.3224783 c 0.30018,-2.238005 2.4365255,-3.76102895 4.5010565,-3.20885096 1.726594,0.461793 2.768035,1.80157596 2.769075,3.56233496 3.56e-4,0.603698 -0.122893,1.207007 -0.325059,1.5911789 -0.3108,0.5906041 -3.042922,3.5359525 -3.27997,3.5359525 -0.06239,0 -0.791664,-0.6961406 -1.620601,-1.5469794 z m 2.600391,-2.599729 c 0.905292,-0.905293 0.310903,-2.394804 -0.955648,-2.394804 -0.864934,0 -1.439156,0.571513 -1.439156,1.432367 0,1.2530509 1.500971,1.85627 2.394804,0.962437 z"
+                                        id="path1" />
+                                </g>
+                            </svg>
+                        </div>
+                        <p> <strong>Endereço:<br></strong> SMHS - Área Especial, Q. 101 - Asa Sul, brasília - DF,
+                            70330-150</p>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+        <a class="card-unidade" href="https://maps.app.goo.gl/CY34LtreprnBg68EA" target="_blank">
+            <img src="https://igesdf.org.br/wp-content/uploads/2026/11/OUVIDORIA-IGESDF.png"
+                alt="Imagem Hospital de Santa Maria" class="card-unidade-img">
+            <div>
+                <p class="card-unidade-title">Hospital de Santa Maria - HRSM</p>
+                <div class="address">
+                    <div class="card-unidade-description">
+                        <div class="item-icon">
+                            <svg width="35" height="35" viewBox="0 0 15.875 15.875" version="1.1" id="svg1"
+                                xml:space="preserve" xmlns="http://www.w3.org/2000/svg"
+                                xmlns:svg="http://www.w3.org/2000/svg">
+                                <defs id="defs1" />
+                                <g id="layer1">
+                                    <g id="g13" transform="matrix(0.89405487,0,0,0.89405487,0.93997788,0.47507622)">
+                                        <path id="path13" style="fill:#343434;fill-opacity:1;stroke-width:0.233155"
+                                            d="M 8.0134644,0.07596435 A 7.9375,7.9375 0 0 0 0.07596435,8.0134644 7.9375,7.9375 0 0 0 8.0134644,15.950964 7.9375,7.9375 0 0 0 15.950964,8.0134644 7.9375,7.9375 0 0 0 8.0134644,0.07596435 Z M 7.1401326,3.7832316 c 0.3717145,-0.00555 0.6742357,0.4322882 0.6779948,0.9813355 l 0.029456,4.3103312 3.0447746,0.032039 c 0.422605,0.00442 0.762733,0.3072723 0.762745,0.6790283 1.1e-5,0.3717564 -0.34014,0.6674294 -0.762745,0.6630094 L 7.332369,10.411768 C 7.2676417,10.411091 7.2047194,10.403401 7.1447835,10.389547 7.0102828,10.379837 6.8862609,10.311968 6.784082,10.202478 6.6815077,10.108351 6.6096333,9.9882211 6.5820272,9.8546956 6.5355081,9.7213955 6.5087136,9.5699758 6.5076131,9.4092448 L 6.4760905,4.7847209 C 6.4723313,4.2356736 6.7684182,3.7887842 7.1401326,3.7832316 Z" />
+                                        <rect style="fill:#343434;fill-opacity:1;stroke-width:0.4" id="rect8"
+                                            width="1.9365741" height="6.4552474" x="9.0448017" y="7.3591776"
+                                            ry="0.96828705" transform="rotate(34.347019)" />
+                                        <rect style="fill:#343434;fill-opacity:1;stroke-width:0.4" id="rect9"
+                                            width="1.9365741" height="6.4552474" x="-4.0889621" y="16.325924"
+                                            ry="0.96828705"
+                                            transform="matrix(-0.82563557,0.56420379,0.56420379,0.82563557,0,0)" />
+                                        <rect style="fill:#343434;fill-opacity:1;stroke-width:0.277474" id="rect10"
+                                            width="1.3433709" height="4.4779034" x="-9.3109045" y="9.3035994"
+                                            ry="0.67168546"
+                                            transform="matrix(-0.66270476,0.74888077,0.74888077,0.66270476,0,0)" />
+                                        <rect style="fill:#343434;fill-opacity:1;stroke-width:0.277474" id="rect11"
+                                            width="1.3433709" height="4.4779034" x="1.1766555" y="-2.3181374"
+                                            ry="0.67168546" transform="rotate(48.493519)" />
+                                    </g>
+                                </g>
+                            </svg>
+                        </div>
+                        <p><strong>Horário de atendimento:</strong><br> 09h às 12h e 14h às 17h, de segunda
+                            a sexta, em dias úteis.</p>
+                    </div>
+                    <div class="card-unidade-description">
+                        <div class="item-icon">
+                            <svg width="35" height="35" viewBox="0 0 15.875 15.875" version="1.1" id="svg1"
+                                xml:space="preserve" xmlns="http://www.w3.org/2000/svg"
+                                xmlns:svg="http://www.w3.org/2000/svg">
+                                <defs id="defs1" />
+                                <g id="layer1">
+                                    <path style="fill:#343434;stroke-width:0.50116"
+                                        d="M 10.284958,12.479964 V 9.0849276 L 10.993564,9.7768637 11.702171,10.4688 12.76154,9.4204841 13.82091,8.3721684 v 3.2326456 c 0,1.777956 -0.07788,3.378165 -0.173065,3.556022 C 13.407811,15.609344 12.541655,15.875 11.319361,15.875 H 10.284958 Z M 6.9258026,14.830698 5.0694275,13.990621 5.0226176,8.6408887 c -0.02575,-2.9423525 0.01668,-5.3228204 0.0943,-5.2899274 1.80959,0.766924 1.7226281,0.692974 2.030522,1.7266879 0.1934251,0.6494 0.5671351,1.2960343 1.096676,1.8975959 L 9.0473836,7.88776 v 3.905221 c 0,2.147872 -0.05967,3.89905 -0.1325989,3.891507 -0.072931,-0.0075 -0.967967,-0.391749 -1.9889731,-0.85379 z M 0.57106561,10.880467 c 0.01199,-5.5759947 0.03644,-5.6865767 1.40440299,-6.3503627 0.534813,-0.259512 1.191174,-0.526704 1.4585799,-0.593759 L 3.9202426,3.8144272 v 5.295434 5.2954348 l -1.425688,0.558054 c -0.7841271,0.306929 -1.53993699,0.558054 -1.67957699,0.558054 -0.214461,0 -0.252341,-0.720746 -0.243912,-4.640937 z M 10.079371,7.2561143 C 8.3891695,5.5212573 7.8731246,4.5283813 8.0348695,3.3224783 c 0.30018,-2.238005 2.4365255,-3.76102895 4.5010565,-3.20885096 1.726594,0.461793 2.768035,1.80157596 2.769075,3.56233496 3.56e-4,0.603698 -0.122893,1.207007 -0.325059,1.5911789 -0.3108,0.5906041 -3.042922,3.5359525 -3.27997,3.5359525 -0.06239,0 -0.791664,-0.6961406 -1.620601,-1.5469794 z m 2.600391,-2.599729 c 0.905292,-0.905293 0.310903,-2.394804 -0.955648,-2.394804 -0.864934,0 -1.439156,0.571513 -1.439156,1.432367 0,1.2530509 1.500971,1.85627 2.394804,0.962437 z"
+                                        id="path1" />
+                                </g>
+                            </svg>
+                        </div>
+                        <p><strong>Endereço:<br></strong> AC 102, blocos, Conj. A/B/C - Santa Maria,
+                            Brasília -DF, 72502-100</p>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </section>
+</body>
+
+</html>

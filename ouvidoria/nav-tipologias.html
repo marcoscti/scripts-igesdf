@@ -28,22 +28,28 @@
             border-radius: 999px;
 
             background: linear-gradient(145deg,
-                    var(--cor-clara, var(--cor)),
-                    var(--cor));
+                    var(--cor-clara, var(--cor)) 0%,
+                    var(--cor) 55%,
+                    var(--cor-escura, var(--cor)) 100%);
 
             display: flex;
             align-items: center;
             justify-content: center;
 
             box-shadow:
-                0 4px 8px rgba(0, 0, 0, .12),
-                inset 0 1px 1px rgba(255, 255, 255, .35);
+                0 4px 10px rgba(0, 0, 0, .15),
+                inset 0 2px 2px rgba(255, 255, 255, .45),
+                inset 0 -2px 4px rgba(0, 0, 0, .18);
+
+            /* Evita serrilhado ou deformação na fonte durante o movimento */
+            backface-visibility: hidden;
+            -webkit-font-smoothing: antialiased;
+            will-change: transform, box-shadow;
 
             transition:
-                transform .25s ease,
-                box-shadow .25s ease,
-                border-color .25s ease,
-                filter .25s ease;
+                transform .22s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow .22s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color .22s ease;
         }
 
         .tipologia-card h2 {
@@ -53,23 +59,20 @@
             line-height: 1.2;
             text-align: center;
             font-weight: 600;
-            transition: transform .25s ease;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, .28);
+            pointer-events: none;
         }
 
-        /* Hover */
+        /* Hover limpo e sólido (sem deformar ou borrar o texto) */
         .tipologia-card:hover {
-            transform: translateY(-3px);
-            filter: brightness(1.06);
-
-            border-color: rgba(255, 255, 255, .8);
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, .9);
 
             box-shadow:
-                0 8px 16px rgba(0, 0, 0, .16),
-                inset 0 1px 2px rgba(255, 255, 255, .4);
-        }
-
-        .tipologia-card:hover h2 {
-            transform: scale(1.03);
+                0 10px 20px rgba(0, 0, 0, .2),
+                0 0 0 3px var(--cor-foco),
+                inset 0 2px 4px rgba(255, 255, 255, .65),
+                inset 0 -2px 4px rgba(0, 0, 0, .15);
         }
 
         /* Estado ativo */
@@ -82,8 +85,6 @@
                 0 0 0 4px var(--cor-foco),
                 0 6px 14px rgba(0, 0, 0, .18),
                 inset 0 2px 3px rgba(255, 255, 255, .3);
-
-            filter: brightness(1.05);
         }
 
         /* Acessibilidade */
@@ -93,7 +94,10 @@
         }
 
         .tipologia-card:active {
-            transform: translateY(0) scale(.97);
+            transform: translateY(-1px) scale(.98);
+            box-shadow:
+                0 3px 6px rgba(0, 0, 0, .18),
+                inset 0 2px 4px rgba(0, 0, 0, .25);
         }
 
         /* Cores das tipologias */
@@ -101,49 +105,55 @@
         .reclamacao {
             --cor: #EDAA07;
             --cor-clara: #FFC52E;
-            --cor-texto: #0c212b;
-            --cor-borda: #9c6c00;
-            --cor-foco: rgba(237, 170, 7, .25);
+            --cor-escura: #bd8300;
+            --cor-texto: #fff;
+            --cor-borda: #8a5e00;
+            --cor-foco: rgba(237, 170, 7, .3);
         }
 
         .elogio {
-            --cor: #0BB40B;
-            --cor-clara: #20D020;
+            --cor: #2be02b;
+            --cor-clara: #2be02b;
+            --cor-escura: #078207;
             --cor-texto: #fff;
-            --cor-borda: #087508;
-            --cor-foco: rgba(11, 180, 11, .25);
+            --cor-borda: #045904;
+            --cor-foco: rgba(43, 224, 43, .3);
         }
 
         .denuncia {
             --cor: #e64a19;
             --cor-clara: #FF652E;
+            --cor-escura: #e64a19;
             --cor-texto: #fff;
             --cor-borda: #a8320e;
-            --cor-foco: rgba(230, 74, 25, .28);
+            --cor-foco: rgba(230, 74, 25, .3);
         }
 
         .solicitacao {
             --cor: #0094c6;
-            --cor-clara: #12B4E8;
+            --cor-clara: #24bef2;
+            --cor-escura: #006b91;
             --cor-texto: #fff;
-            --cor-borda: #006b91;
-            --cor-foco: rgba(0, 148, 198, .25);
+            --cor-borda: #004963;
+            --cor-foco: rgba(0, 148, 198, .3);
         }
 
         .sugestao {
-            --cor: #ffed00;
-            --cor-clara: #FFF65C;
-            --cor-texto: #0c212b;
-            --cor-borda: #b5a900;
-            --cor-foco: rgba(255, 237, 0, .3);
+            --cor: #d4b600;
+            --cor-clara: #f5d800;
+            --cor-escura: #9e8600;
+            --cor-texto: #fff;
+            --cor-borda: #6e5c00;
+            --cor-foco: rgba(212, 182, 0, .35);
         }
 
         .informacoes {
-            --cor: #7950b8;
-            --cor-clara: #966BCF;
+            --cor: #00b3c4;
+            --cor-clara: #2ce3f5;
+            --cor-escura: #00828f;
             --cor-texto: #fff;
-            --cor-borda: #56358a;
-            --cor-foco: rgba(121, 80, 184, .25);
+            --cor-borda: #005861;
+            --cor-foco: rgba(0, 179, 196, .3);
         }
 
         /* Responsividade */
@@ -159,9 +169,7 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-
-            .tipologia-card,
-            .tipologia-card h2 {
+            .tipologia-card {
                 transition: none;
             }
         }
@@ -183,7 +191,7 @@
             <h2>Sugestão</h2>
         </a>
         <a class="tipologia-card informacoes" href="/informacoes">
-            <h2>Informações</h2>
+            <h2>Informação</h2>
         </a>
     </main>
     <script>

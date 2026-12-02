@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SUCON | Superintendência de Contratos</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --sucon-primary: #0094c6;
+      --sucon-primary-dark: #087da5;
+      --sucon-text: #294653;
+      --sucon-muted: #6d818a;
+      --sucon-border: #e2ebef;
+      --sucon-soft: #f3f8fa;
+    }
+
+    body {
+      background: #fff;
+      color: var(--sucon-text);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .sucon-page {
+      padding: 2.5rem 0 4rem;
+    }
+
+    .page-heading {
+      padding: 0 0 1.5rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--sucon-border);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      color: var(--sucon-primary-dark);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: .65rem;
+    }
+
+    .page-heading h1 {
+      color: #16445a;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      font-weight: 700;
+      margin: 0 0 .65rem;
+    }
+
+    .page-heading p {
+      max-width: 780px;
+      color: var(--sucon-muted);
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    .content-layout {
+      display: grid;
+      grid-template-columns: 235px minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .topic-nav {
+      position: sticky;
+      top: 1.5rem;
+      padding: 1rem;
+      border: 1px solid var(--sucon-border);
+      border-radius: .75rem;
+      background: #fff;
+    }
+
+    .topic-nav-title {
+      color: #78909b;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin: 0 0 .75rem .55rem;
+    }
+
+    .topic-nav .nav-link {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      color: #526b77;
+      font-size: .9rem;
+      padding: .7rem .65rem;
+      border-radius: .45rem;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .topic-nav .nav-link i {
+      width: 18px;
+      color: var(--sucon-primary);
+      text-align: center;
+    }
+
+    .topic-nav .nav-link:hover,
+    .topic-nav .nav-link:focus {
+      color: var(--sucon-primary-dark);
+      background: var(--sucon-soft);
+    }
+
+    .topic-section {
+      scroll-margin-top: 1.5rem;
+      padding: 0 0 1.7rem;
+      margin-bottom: 1.7rem;
+      border-bottom: 1px solid var(--sucon-border);
+    }
+
+    .topic-section:last-child {
+      border-bottom: 0;
+      margin-bottom: 0;
+    }
+
+    .topic-heading {
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+      margin-bottom: 1rem;
+    }
+
+    .topic-number {
+      display: inline-flex;
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      color: var(--sucon-primary-dark);
+      background: #e8f6fb;
+      border-radius: .65rem;
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .topic-heading h2 {
+      color: #16445a;
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .document-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 0 3.3rem;
+    }
+
+    .document-list li+li {
+      border-top: 1px solid #edf2f4;
+    }
+
+    .document-link {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      color: #405966;
+      text-decoration: none;
+      line-height: 1.5;
+      padding: .85rem .75rem;
+      margin: 0 -.75rem;
+      border-radius: .45rem;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .document-link>i:first-child {
+      flex: 0 0 18px;
+      color: #8aa1ac;
+      text-align: center;
+    }
+
+    .document-link .link-action {
+      color: var(--sucon-primary);
+      font-size: .82rem;
+      margin-left: auto;
+      padding-left: .75rem;
+    }
+
+    .document-link:hover,
+    .document-link:focus {
+      color: var(--sucon-primary-dark);
+      background: var(--sucon-soft);
+    }
+
+    .document-link:hover>i:first-child {
+      color: var(--sucon-primary);
+    }
+
+    .document-link:focus-visible,
+    .topic-nav .nav-link:focus-visible {
+      outline: 3px solid rgba(0, 148, 198, .25);
+      outline-offset: 2px;
+    }
+
+
+    /* Accordion para conteúdo incorporado (ex.: shortcode de carrossel) */
+    .sucon-accordion {
+      margin: 0 0 0 3.3rem;
+      --bs-accordion-border-color: var(--sucon-border);
+      --bs-accordion-btn-focus-box-shadow: 0 0 0 .2rem rgba(0, 148, 198, .15);
+      --bs-accordion-active-bg: #f3f8fa;
+      --bs-accordion-active-color: var(--sucon-primary-dark);
+    }
+
+    .sucon-accordion .accordion-item {
+      overflow: hidden;
+      border: 1px solid var(--sucon-border);
+      border-radius: .6rem;
+      background: #fff;
+    }
+
+    .sucon-accordion .accordion-button {
+      gap: .75rem;
+      padding: 1rem 1.1rem;
+      color: #405966;
+      font-weight: 600;
+      background: #fff;
+      box-shadow: none;
+    }
+
+    .sucon-accordion .accordion-button::after {
+      width: .95rem;
+      height: .95rem;
+      background-size: .95rem;
+    }
+
+    .sucon-accordion .accordion-button:not(.collapsed) {
+      color: var(--sucon-primary-dark);
+      background: var(--sucon-soft);
+    }
+
+    .sucon-accordion .accordion-button>i {
+      color: var(--sucon-primary);
+    }
+
+    .sucon-accordion .accordion-body {
+      padding: 1.25rem;
+      border-top: 1px solid #edf2f4;
+    }
+
+    .shortcode-placeholder {
+      padding: 1rem;
+      color: var(--sucon-muted);
+      background: #f8fafb;
+      border: 1px dashed #cbdbe2;
+      border-radius: .5rem;
+      font-size: .9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 767.98px) {
+      .sucon-page {
+        padding-top: 1.5rem;
+      }
+
+      .content-layout {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .topic-nav {
+        position: static;
+      }
+
+      .topic-nav .nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .15rem .5rem;
+      }
+
+      .document-list,
+      .sucon-accordion {
+        margin-left: 0;
+      }
+
+      .topic-heading h2 {
+        font-size: 1.08rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .topic-nav .nav {
+        grid-template-columns: 1fr;
+      }
+
+      .document-link {
+        align-items: flex-start;
+        font-size: .9rem;
+      }
+
+      .document-link .link-action {
+        padding-top: .15rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!--
+    Caso esta página seja inserida no portal institucional,
+    mantenha o cabeçalho e o rodapé globais do site e utilize
+    somente o conteúdo interno da <main class="sucon-page">.
+  -->
+
+  <main class="sucon-page">
+    <div class="container">
+
+      <header class="page-heading">
+        <div class="eyebrow">
+          <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+          Portal institucional
+        </div>
+        <h1>SUCON – Superintendência de Contratos</h1>
+        <p>
+          Consulte documentos, normas, orientações e materiais de apoio
+          relacionados à gestão e à fiscalização de contratos.
+        </p>
+      </header>
+
+      <div class="content-layout">
+
+        <aside class="topic-nav" aria-label="Navegação por tópicos">
+          <p class="topic-nav-title">Navegue por assunto</p>
+          <nav class="nav flex-column">
+            <a class="nav-link" href="#execucao">
+              <i class="fa-solid fa-file-signature" aria-hidden="true"></i>
+              Execução
+            </a>
+            <a class="nav-link" href="#normas">
+              <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
+              Normas
+            </a>
+            <a class="nav-link" href="#jurisprudencia">
+              <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+              Orientações externas
+            </a>
+            <a class="nav-link" href="#orientacoes">
+              <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>
+              Orientações SUCON
+            </a>
+            <a class="nav-link" href="#planejamento">
+              <i class="fa-solid fa-list-check" aria-hidden="true"></i>
+              Planejamento
+            </a>
+          </nav>
+        </aside>
+
+        <div class="topics-content">
+
+          <section class="topic-section" id="execucao" aria-labelledby="title-execucao">
+            <div class="topic-heading">
+              <span class="topic-number">01</span>
+              <h2 id="title-execucao">Execução</h2>
+            </div>
+            <ul class="document-list">
+              <li>
+                <a class="document-link" href="#" target="_blank" rel="noopener">
+                  <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+                  <span>Modelo de Extrato financeiro contratual</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square link-action" aria-hidden="true"></i>
+                </a>
+              </li>
+              <li>
+                <a class="document-link" href="#" target="_blank" rel="noopener">
+                  <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+                  <span>Modelo de Notificação Preliminar</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square link-action" aria-hidden="true"></i>
+                </a>
+              </li>
+            </ul>
+          </section>
+
+          <section class="topic-section" id="normas" aria-labelledby="title-normas">
+            <div class="topic-heading">
+              <span class="topic-number">02</span>
+              <h2 id="title-normas">Normas</h2>
+            </div>
+            <ul class="document-list">
+              <li>
+                <a class="document-link" href="#" target="_blank" rel="noopener">
+                  <i class="fa-regular fa-file-pdf" aria-hidden="true"></i>
+                  <span>Regulamento Próprio de Compras e Contratações</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square link-action" aria-hidden="true"></i>
+                </a>
+              </li>
+              <li>
+                <a class="document-link" href="#" target="_blank" rel="noopener">
+                  <i class="fa-regular fa-file-pdf" aria-hidden="true"></i>
+                  <span>DP.RDE 068/2026 - v.000 - Prorrogação</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square link-action" aria-hidden="true"></i>
+                </a>
+              </li>
+              <li>
+                <a class="document-link" href="#" target="_blank" rel="noopener">
+                  <i class="fa-regular fa-file-pdf" aria-hidden="true"></i>
+                  <span>DP.RDE 062/2026 - v.001 - Penalidades</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square link-action" aria-hidden="true"></i>
+                </a>
+              </li>
+            </ul>
+          </section>
+
+          <section class="topic-section" id="jurisprudencia" aria-labelledby="title-jurisprudencia">
+            <div class="topic-heading">
+              <span class="topic-number">03</span>
+              <h2 id="title-jurisprudencia">Orientações Externas, Boas Práticas e Jurisprudência</h2>
+            </div>
+            <ul class="document-list">
+              <li>
+                <a class="document-link" href="#" target="_blank" rel="noopener">
+                  <i class="fa-solid fa-link" aria-hidden="true"></i>
+                  <span>Links</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square link-action" aria-hidden="true"></i>
+                </a>
+              </li>
+              <li>
+                <a class="document-link" href="#" target="_blank" rel="noopener">
+                  <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+                  <span>Parecer Referencial</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square link-action" aria-hidden="true"></i>
+                </a>
+              </li>
+            </ul>
+          </section>
+
+          <section class="topic-section" id="orientacoes" aria-labelledby="title-orientacoes">
+            <div class="topic-heading">
+              <span class="topic-number">04</span>
+              <h2 id="title-orientacoes">Orientações SUCON</h2>
+            </div>
+            <ul class="document-list">
+              <li>
+                <a class="document-link" href="#" target="_blank" rel="noopener">
+                  <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+                  <span>Memorando Circular 211137797 - Reuniões de alinhamento e orientação com gestores e fiscais dos
+                    novos contratos de serviços e de aquisição de insumos</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square link-action" aria-hidden="true"></i>
+                </a>
+              </li>
+              <li class="py-3">
+                <div class="accordion sucon-accordion" id="accordion-sem-letras-miudas" style="margin: 0;">
+                  <div class="accordion-item" style="border: 0;">
+                    <h3 class="accordion-header" id="heading-sem-letras-miudas">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapse-sem-letras-miudas" aria-expanded="false"
+                        aria-controls="collapse-sem-letras-miudas" style="padding-left: 0;font-weight: normal;">
+                        <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+                        <span>Sem Letras Miúdas</span>
+                      </button>
+                    </h3>
+                    <div id="collapse-sem-letras-miudas" class="accordion-collapse collapse"
+                      aria-labelledby="heading-sem-letras-miudas" data-bs-parent="#accordion-sem-letras-miudas">
+                      <div class="accordion-body">
+                        <!--
+                          INSIRA AQUI O SHORTCODE DO CARROSSEL.
+                          No Elementor, arraste o widget "Shortcode" para esta área
+                          e informe o shortcode do carrossel.
+                          Em um template PHP, use: echo do_shortcode('[seu_shortcode]');
+                        -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <a class="document-link" href="#" target="_blank" rel="noopener">
+                  <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+                  <span>Novos Contratos Novos Ritos</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square link-action" aria-hidden="true"></i>
+                </a>
+              </li>
+            </ul>
+          </section>
+
+          <section class="topic-section" id="planejamento" aria-labelledby="title-planejamento">
+            <div class="topic-heading">
+              <span class="topic-number">05</span>
+              <h2 id="title-planejamento">Planejamento</h2>
+            </div>
+            <ul class="document-list">
+              <li>
+                <a class="document-link" href="#" target="_blank" rel="noopener">
+                  <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+                  <span>Modelo DID</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square link-action" aria-hidden="true"></i>
+                </a>
+              </li>
+              <li>
+                <a class="document-link" href="#" target="_blank" rel="noopener">
+                  <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+                  <span>Modelo EVT</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square link-action" aria-hidden="true"></i>
+                </a>
+              </li>
+              <li>
+                <a class="document-link" href="#" target="_blank" rel="noopener">
+                  <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+                  <span>Modelo ET</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square link-action" aria-hidden="true"></i>
+                </a>
+              </li>
+              <li>
+                <a class="document-link" href="#" target="_blank" rel="noopener">
+                  <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+                  <span>Orientações Gerais sobre Estimativa de Preços</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square link-action" aria-hidden="true"></i>
+                </a>
+              </li>
+            </ul>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
