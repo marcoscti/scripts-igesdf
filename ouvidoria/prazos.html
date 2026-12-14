@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <style>
+        .icon {
+            width: 50px;
+            height: 50px;
+            background-image: url('https://igesdf.org.br/wp-content/uploads/2026/11/bitmap-50.png');
+            border: 1px solid gray;
+        }
+
+        .vertical-line {
+            width: 2px;
+            height: 60px;
+            background-color: #0094C6;
+        }
+
+        .alert.success {
+            background-color: #E3F5D8;
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border-radius: 40px;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .alert.success .c-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @media(max-width: 600px) {
+            .alert.success {
+                flex-direction: column;
+                text-align: center;
+                border-radius: 20px;
+            }
+
+        }
+
+        .alert.success .prazos {
+            font-size: 32px;
+            text-transform: uppercase;
+            font-weight: 800;
+            color: #fff;
+            background-color: #2D8A28;
+            padding: 5px 20px;
+            border-radius: 30px;
+        }
+
+        .alert.success p {
+            font-size: 24px;
+            margin: 0;
+            color: #023F7F;
+        }
+
+        .alert.success p span {
+            font-weight: 800;
+            color: #03439F;
+            position: relative;
+        }
+
+        .alert.success p span::before {
+            content: " ";
+            display: inline-block;
+            width: 100%;
+            height: 4px;
+            background-color: #FBC808;
+            position: absolute;
+            bottom: -3px;
+            border-radius: 10px;
+        }
+
+        @media(max-width: 600px) {
+            .alert.success .prazos {
+                font-size: 16px;
+                padding: 5px 10px;
+            }
+
+            .alert.success p {
+                font-size: 16px;
+            }
+        }
+    </style>
+    <section class="alert success">
+        <div class="c-container">
+            <div class="content-icon">
+                <svg width="60" height="60" viewBox="0 0 15.875 15.875" version="1.1" id="svg1"
+                                xml:space="preserve" xmlns="http://www.w3.org/2000/svg"
+                                xmlns:svg="http://www.w3.org/2000/svg">
+                                <defs id="defs1" />
+                                <g id="layer1">
+                                    <g id="g13" transform="matrix(0.89405487,0,0,0.89405487,0.93997788,0.47507622)">
+                                        <path id="path13" style="fill:#023F7F;fill-opacity:1;stroke-width:0.233155"
+                                            d="M 8.0134644,0.07596435 A 7.9375,7.9375 0 0 0 0.07596435,8.0134644 7.9375,7.9375 0 0 0 8.0134644,15.950964 7.9375,7.9375 0 0 0 15.950964,8.0134644 7.9375,7.9375 0 0 0 8.0134644,0.07596435 Z M 7.1401326,3.7832316 c 0.3717145,-0.00555 0.6742357,0.4322882 0.6779948,0.9813355 l 0.029456,4.3103312 3.0447746,0.032039 c 0.422605,0.00442 0.762733,0.3072723 0.762745,0.6790283 1.1e-5,0.3717564 -0.34014,0.6674294 -0.762745,0.6630094 L 7.332369,10.411768 C 7.2676417,10.411091 7.2047194,10.403401 7.1447835,10.389547 7.0102828,10.379837 6.8862609,10.311968 6.784082,10.202478 6.6815077,10.108351 6.6096333,9.9882211 6.5820272,9.8546956 6.5355081,9.7213955 6.5087136,9.5699758 6.5076131,9.4092448 L 6.4760905,4.7847209 C 6.4723313,4.2356736 6.7684182,3.7887842 7.1401326,3.7832316 Z" />
+                                        <rect style="fill:#023F7F;fill-opacity:1;stroke-width:0.4" id="rect8"
+                                            width="1.9365741" height="6.4552474" x="9.0448017" y="7.3591776"
+                                            ry="0.96828705" transform="rotate(34.347019)" />
+                                        <rect style="fill:#023F7F;fill-opacity:1;stroke-width:0.4" id="rect9"
+                                            width="1.9365741" height="6.4552474" x="-4.0889621" y="16.325924"
+                                            ry="0.96828705"
+                                            transform="matrix(-0.82563557,0.56420379,0.56420379,0.82563557,0,0)" />
+                                        <rect style="fill:#023F7F;fill-opacity:1;stroke-width:0.277474" id="rect10"
+                                            width="1.3433709" height="4.4779034" x="-9.3109045" y="9.3035994"
+                                            ry="0.67168546"
+                                            transform="matrix(-0.66270476,0.74888077,0.74888077,0.66270476,0,0)" />
+                                        <rect style="fill:#023F7F;fill-opacity:1;stroke-width:0.277474" id="rect11"
+                                            width="1.3433709" height="4.4779034" x="1.1766555" y="-2.3181374"
+                                            ry="0.67168546" transform="rotate(48.493519)" />
+                                    </g>
+                                </g>
+                            </svg>
+            </div>
+            <div class="vertical-line"></div>
+            <div class="prazos">Prazos</div>
+            <div class="vertical-line"></div>
+            <div class="content-icon">
+                <svg width="60" height="60.000008" viewBox="0 0 15.875 15.875002" version="1.1" id="svg1"
+                    xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg">
+                    <defs id="defs1" />
+                    <g id="layer1">
+                        <g id="g23" transform="matrix(0.60000008,0,0,0.60000008,85.438991,-4.6399945)">
+                            <path
+                                d="m -142.3983,16.406177 v 12.636438 c 0,2.8526 2.29644,5.14904 5.14904,5.14904 h 16.15973 c 2.8526,0 5.14956,-2.29644 5.14956,-5.14904 V 16.406177 Z m 6.88485,3.423564 a 1.9399334,1.9399334 0 0 1 1.93993,1.939933 1.9399334,1.9399334 0 0 1 -1.93993,1.939933 1.9399334,1.9399334 0 0 1 -1.93994,-1.939933 1.9399334,1.9399334 0 0 1 1.93994,-1.939933 z m 6.23786,0 a 1.9399334,1.9399334 0 0 1 1.93993,1.939933 1.9399334,1.9399334 0 0 1 -1.93993,1.939933 1.9399334,1.9399334 0 0 1 -1.93993,-1.939933 1.9399334,1.9399334 0 0 1 1.93993,-1.939933 z m 6.23838,0 a 1.9399334,1.9399334 0 0 1 1.93993,1.939933 1.9399334,1.9399334 0 0 1 -1.93993,1.939933 1.9399334,1.9399334 0 0 1 -1.93994,-1.939933 1.9399334,1.9399334 0 0 1 1.93994,-1.939933 z m -12.47624,6.466272 a 1.9399334,1.9399334 0 0 1 1.93993,1.939933 1.9399334,1.9399334 0 0 1 -1.93993,1.939933 1.9399334,1.9399334 0 0 1 -1.93994,-1.939933 1.9399334,1.9399334 0 0 1 1.93994,-1.939933 z m 6.31382,0 a 1.9399334,1.9399334 0 0 1 1.93993,1.939933 1.9399334,1.9399334 0 0 1 -1.93993,1.939933 1.9399334,1.9399334 0 0 1 -1.93993,-1.939933 1.9399334,1.9399334 0 0 1 1.93993,-1.939933 z"
+                                style="fill:#023F7F;stroke:none;stroke-width:0.400336" id="path18" />
+                            <path
+                                d="m -137.24926,7.733321 c -2.8526,0 -5.14904,2.29644 -5.14904,5.14904 v 0.784965 h 26.45833 v -0.784965 c 0,-2.8526 -2.29696,-5.14904 -5.14956,-5.14904 z"
+                                style="fill:#023F7F;stroke:none;stroke-width:0.400336" id="path17" />
+                        </g>
+                    </g>
+                </svg>
+            </div>
+        </div>
+        <p>O prazo para resposta é de <span>20 dias</span> a contar do dia do registro.</p>
+    </section>
+</body>
+
+</html>

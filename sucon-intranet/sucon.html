@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Superintendência de Contratos</title>
+</head>
+
+<body>
+    <h1>SUCON- Superintendência de Contratos</h1>
+    <style>
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            perspective: 1200px;
+            align-items: stretch;
+        }
+
+        .card-option {
+            min-width: 0;
+            height: 320px;
+            cursor: pointer;
+            perspective: 1200px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform .8s cubic-bezier(.2, .75, .25, 1);
+        }
+
+        /* Animação de giro */
+        .card-option.active .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        /* Faces */
+        .card-front,
+        .card-back {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            box-sizing: border-box;
+            border-radius: 12px;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            overflow: hidden;
+        }
+
+        /* Frente */
+        .card-front {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            text-align: center;
+            color: #16445a;
+            background: linear-gradient(145deg, #ffffff, #f1f7fa);
+            border: 1px solid #dce8ed;
+            box-shadow: 0 5px 18px rgba(20, 60, 80, .07);
+            transition: box-shadow .3s ease;
+        }
+
+        .card-option:hover .card-front {
+            box-shadow: 0 12px 28px rgba(20, 60, 80, .15);
+        }
+
+        .card-front::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: #0094c6;
+        }
+
+        .card-front .card-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 68px;
+            height: 68px;
+            margin-bottom: 22px;
+            border-radius: 18px;
+            color: #0094c6;
+            background: #e3f4fa;
+            font-size: 30px;
+        }
+
+        .card-front .card-title {
+            font-size: 21px;
+            line-height: 1.4;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .card-front .card-hint {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #718692;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+        }
+
+        /* Verso */
+        .card-back {
+            transform: rotateY(180deg);
+            padding: 22px;
+            background: #ffffff;
+            border: 1px solid #dce8ed;
+            box-shadow: 0 8px 25px rgba(20, 60, 80, .10);
+            overflow-y: auto;
+        }
+
+        .card-back .card-back-title {
+            color: #087da5;
+            font-size: 18px;
+            font-weight: 700;
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e5f2f6;
+        }
+
+        .card-back ul {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+
+        .card-back li {
+            margin-bottom: 9px;
+        }
+
+        .card-back a {
+            display: block;
+            padding: 11px 12px;
+            border-radius: 7px;
+            color: #405966;
+            background: #f5f8fa;
+            text-decoration: none;
+            font-size: 13px;
+            line-height: 1.5;
+            transition: all .25s ease;
+        }
+
+        .card-back a::before {
+            content: "↗";
+            color: #0094c6;
+            margin-right: 9px;
+            font-weight: bold;
+        }
+
+        .card-back a:hover {
+            color: #007da8;
+            background: #e8f6fb;
+            transform: translateX(4px);
+        }
+
+        /* Responsividade */
+        @media (max-width: 576px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+
+            .card-option {
+                height: 300px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .card-inner {
+                transition: none;
+            }
+        }
+    </style>
+    <main class="cards-container">
+
+        <section class="card-option" id="execucao">
+            <div class="card-inner">
+
+                <div class="card-front">
+                    <div class="card-icon">
+                        <i class="fas fa-file-signature"></i>
+                    </div>
+
+                    <h5 class="card-title">Execução</h5>
+                </div>
+
+                <div class="card-back">
+                    <h5 class="card-back-title">Execução</h5>
+
+                    <ul>
+                        <li>
+                            <a href="#">Modelo de Extrato financeiro contratual</a>
+                        </li>
+                        <li>
+                            <a href="#">Modelo de Notificação Preliminar</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+        <section class="card-option" id="normas">
+            <div class="card-inner">
+
+                <div class="card-front">
+                    <div class="card-icon">
+                        <i class="fas fa-file-signature"></i>
+                    </div>
+
+                    <h5 class="card-title">Normas</h5>
+                </div>
+
+                <div class="card-back">
+                    <h5 class="card-back-title">Normas</h5>
+
+                    <ul>
+                        <li>
+                            <a href="#">Regulamento Próprio de Compras e Contratações</a>
+                        </li>
+                        <li>
+                            <a href="#">DP.RDE 068/2026 - v.000 - Prorrogação</a>
+                        </li>
+                        <li><a href="#">DP.RDE 062/2026 - v.001 - Penalidades</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+
+        <section class="card-option" id="jurisprudencia">
+            <div class="card-inner">
+
+                <div class="card-front">
+                    <div class="card-icon">
+                        <i class="fas fa-file-signature"></i>
+                    </div>
+
+                    <h5 class="card-title">Orientações Externas, Boas Práticas e Jurisprudência</h5>
+                </div>
+
+                <div class="card-back">
+                    <h5 class="card-back-title">Orientações Externas, Boas Práticas e Jurisprudência</h5>
+
+                    <ul>
+                        <li>
+                            <a href="#">Links</a>
+                        </li>
+                        <li>
+                            <a href="#">Parecer Referencial</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+
+        <section class="card-option" id="orientacoes">
+            <div class="card-inner">
+
+                <div class="card-front">
+                    <div class="card-icon">
+                        <i class="fas fa-file-signature"></i>
+                    </div>
+
+                    <h5 class="card-title">Orientações SUCON</h5>
+                </div>
+
+                <div class="card-back">
+                    <h5 class="card-back-title">Orientações SUCON</h5>
+
+                    <ul>
+                        <li>
+                            <a href="#">Memorando Circular 211137797 - Reuniões de alinhamento e orientação com gestores e fiscais dos novos contratos de serviços e de aquisição de insumos</a>
+                        </li>
+                        <li>
+                            <a href="#">Sem Letras Miúdas</a>
+                        </li>
+                        <li><a href="#">Novos Contratos Novos Ritos</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+        <section class="card-option" id="planejamento">
+            <div class="card-inner">
+
+                <div class="card-front">
+                    <div class="card-icon">
+                        <i class="fas fa-file-signature"></i>
+                    </div>
+
+                    <h5 class="card-title">Planejamento</h5>
+                </div>
+
+                <div class="card-back">
+                    <h5 class="card-back-title">Planejamento</h5>
+
+                    <ul>
+                        <li>
+                            <a href="#">Modelo DID</a>
+                        </li>
+                        <li>
+                            <a href="#">Modelo EVT</a>
+                        </li>
+                        <li><a href="#">Modelo ET</a></li>
+                        <li><a href="#">Orientações Gerais sobre Estimativa de Preços</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+    <script>
+
+        const cards = document.querySelector('.cards-container');
+
+        cards.addEventListener('mouseover', (e) => {
+            const card = e.target.closest('.card-option');
+
+            if (!card || !cards.contains(card)) return;
+
+            // Fecha todos os outros cards
+            cards.querySelectorAll('.card-option').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Abre o card atual
+            card.classList.add('active');
+        });
+
+    </script>
+</body>
+
+</html>
